@@ -46,7 +46,11 @@ const QUESTIONS = [
 
   { id: "experiencia", type: "scale", label: "Experiência", showIf: participou,
     text: "Como você avalia a sua experiência na Caminhada?" },
-
+  
+  { id: "nota_2026", type: "nps", label: "Nota 2026",
+    showIf: function(a){ return conhece(a) && Array.isArray(a.edicoes) && a.edicoes.indexOf("2026") >= 0; },
+    text: "De 0 a 10, que nota você daria para a Caminhada do Amor 2026?" },
+  
   { id: "por_que_nao", type: "multi", label: "Motivos", other: true,
     showIf: function(a){ return conhece(a) && nuncaParticipou(a); },
     text: "Por que ainda não participou?", hint: "Marque todas que se aplicam.",
