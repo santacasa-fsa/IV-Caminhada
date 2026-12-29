@@ -42,7 +42,7 @@ const QUESTIONS = [
 
   { id: "como_participou", type: "multi", label: "Forma de participação", other: true, showIf: participou,
     text: "Como participou?", hint: "Marque todas que se aplicam.",
-    options: ["Caminhando", "Na organização ou no apoio", "Trabalhando no dia", "Outro"] },
+    options: ["Caminhando pela causa", "Na organização ou apoio", "Outro"] },
 
   { id: "experiencia", type: "scale", label: "Experiência", showIf: participou,
     text: "Como você avalia a sua experiência na Caminhada?" },
