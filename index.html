@@ -86,7 +86,7 @@ textarea:focus{border-color:var(--azul)}
 <div class="barra" aria-hidden="true"><div id="progresso"></div></div>
 <main id="app" aria-live="polite"></main>
 
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 (function(){
   var app = document.getElementById("app");
@@ -187,6 +187,18 @@ textarea:focus{border-color:var(--azul)}
         }
       });
       card.appendChild(lista);
+    }
+    else if (q.type === "nps"){
+      var n = el("div", "nps");
+      for (var k = 0; k <= 10; k++){ (function(val){
+        var b = el("button", state.a[q.id] === val ? "sel" : "", String(val)); b.type = "button";
+        b.setAttribute("aria-label", "Nota " + val);
+        b.onclick = function(){ state.a[q.id] = val; render(); avancaAuto(); };
+        n.appendChild(b);
+      })(k); }
+      card.appendChild(n);
+      var lg = el("div", "legenda"); lg.appendChild(el("span", null, "0 = Muito ruim")); lg.appendChild(el("span", null, "10 = Excelente"));
+      card.appendChild(lg);
     }
     else if (q.type === "text"){
       var t = el("textarea"); t.placeholder = "Escreva aqui (opcional)"; t.maxLength = 1500;

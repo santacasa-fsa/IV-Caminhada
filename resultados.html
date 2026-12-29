@@ -96,7 +96,7 @@ main{padding:24px 32px 40px;display:grid;grid-template-columns:repeat(12,minmax(
 </main>
 
 <script src="qrcode.js"></script>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 (function(){
   function $(id){ return document.getElementById(id); }
@@ -157,6 +157,18 @@ main{padding:24px 32px 40px;display:grid;grid-template-columns:repeat(12,minmax(
     box.appendChild(el("div", "base", "Base: " + vals.length + " pessoas que já participaram."));
   }
 
+  function nps(box, q, rows){
+    var vals = rows.map(function(r){ return r[q.id] === "" || r[q.id] == null ? null : Number(r[q.id]); }).filter(function(n){ return n != null && n >= 0 && n <= 10; });
+    if (!vals.length){ box.appendChild(el("div", "vazio", "Aguardando respostas…")); return; }
+    var m = vals.reduce(function(a, b){ return a + b; }, 0) / vals.length;
+    var k = el("div", "kpi"); var n = el("div", "num rosa", m.toFixed(1).replace(".", ",")); n.appendChild(el("small", null, " /10")); k.appendChild(n); box.appendChild(k);
+    [["9 a 10", 9, 10], ["7 a 8", 7, 8], ["0 a 6", 0, 6]].forEach(function(g){
+      var c = vals.filter(function(v){ return v >= g[1] && v <= g[2]; }).length;
+      box.appendChild(linha("Notas " + g[0], pct(c, vals.length), votos(c), c / vals.length * 100, true));
+    });
+    box.appendChild(el("div", "base", "Base: " + vals.length + " pessoas que participaram em 2026."));
+  }
+
   function render(todas){
     ultimas = todas;
     // Setores (sempre sem filtro)
@@ -175,7 +187,7 @@ main{padding:24px 32px 40px;display:grid;grid-template-columns:repeat(12,minmax(
       var c = el("section", "card c6"), h = el("h2", null, q.text);
       if (q.showIf) h.appendChild(el("small", null, "(pergunta condicional)"));
       c.appendChild(h);
-      if (q.type === "scale") escala(c, q, rows); else barras(c, q, rows, !!rosaIds[q.id]);
+      if (q.type === "scale") escala(c, q, rows); else if (q.type === "nps") nps(c, q, rows); else barras(c, q, rows, !!rosaIds[q.id]);
       cards.appendChild(c);
     });
 
